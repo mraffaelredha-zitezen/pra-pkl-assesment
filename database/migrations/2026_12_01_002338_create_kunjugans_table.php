@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('keluhan')->nullable();
             $table->text('tindakan')->nullable();
             $table->unsignedInteger('jumlah')->default(1);
-            $table->dateTime('waktu_kunjungan')->nullable();
+            $table->dateTime('tanggal_kunjungan')->nullable();
             $table->timestamps();
         });
     }

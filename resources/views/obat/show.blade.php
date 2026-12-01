@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title', 'Detail Obat')
+@section('content')
+<div class="grid gap-6 lg:grid-cols-3"><section class="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">@if($medicine->image)<img src="{{ asset('storage/'.$medicine->image) }}" class="mx-auto h-40 w-40 rounded-xl object-cover">@else<div class="mx-auto grid h-40 w-40 place-items-center rounded-xl bg-emerald-50 text-4xl text-emerald-700">Rx</div>@endif<h2 class="mt-4 text-2xl font-bold">{{ $medicine->name }}</h2><p class="text-slate-500">{{ $medicine->type }}</p><p class="mt-3 font-semibold">{{ $medicine->stock }} {{ $medicine->unit }}</p><p class="mt-2 text-sm text-slate-500">Tanggal kedaluwarsa: {{ $medicine->expired_at?->format('d/m/Y') ?? '-' }}</p></section>
+<section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2"><h2 class="mb-3 font-bold">Penggunaan Terakhir</h2>@forelse($medicine->visits as $visit)<div class="rounded-lg bg-slate-50 p-3"><b>{{ $visit->student?->name }}</b><span class="ml-2 text-sm text-slate-500">{{ $visit->visited_at->format('d/m/Y') }}</span></div>@empty<p class="text-sm text-slate-500">Belum digunakan.</p>@endforelse</section></div>
+@endsection

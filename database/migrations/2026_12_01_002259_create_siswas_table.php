@@ -16,8 +16,9 @@ return new class extends Migration
             $table->string('nis', 20)->unique();
             $table->string('nama', 100);
             $table->string('kelas', 50);
+            $table->string('jurusan', 50);
             $table->enum('jenis_kelamin', ['Laki-laki', 'Perempuan']);
-            $table->text('alamat')->nullable();
+            $table->string('no_hp', 20)->nullable();
             $table->timestamps();
         });
     }
