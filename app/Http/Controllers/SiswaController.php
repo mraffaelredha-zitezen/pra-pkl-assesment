@@ -16,7 +16,6 @@ class SiswaController extends Controller
         $students = Siswa::query()
             ->when($search !== '', fn ($query) => $query->where(function ($query) use ($search) {
                 $query->where('nama', 'like', "%{$search}%")
-                    ->orWhere('nis', 'like', "%{$search}%")
                     ->orWhere('kelas', 'like', "%{$search}%");
             }))
             ->latest()
@@ -52,7 +51,7 @@ class SiswaController extends Controller
 
     public function update(Request $request, Siswa $student): RedirectResponse
     {
-        $student->update($request->validate($this->rules($student)));
+        $student->update($request->validate($this->rules()));
 
         return redirect()->route('students.index')->with('success', 'Data siswa berhasil diperbarui.');
     }
@@ -64,15 +63,9 @@ class SiswaController extends Controller
         return redirect()->route('students.index')->with('success', 'Data siswa berhasil dihapus.');
     }
 
-    private function rules(?Siswa $student = null): array
+    private function rules(): array
     {
-        $nisUnique = Rule::unique('siswas', 'nis');
-        if ($student !== null) {
-            $nisUnique->ignore($student->getKey());
-        }
-
         return [
-            'nis' => ['required', 'string', 'max:20', $nisUnique],
             'nama' => ['required', 'string', 'max:100'],
             'kelas' => ['required', 'string', 'max:50'],
             'jurusan' => ['required', 'string', 'max:50'],

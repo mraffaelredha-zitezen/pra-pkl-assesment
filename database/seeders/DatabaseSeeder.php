@@ -25,14 +25,17 @@ class DatabaseSeeder extends Seeder
         );
 
         $students = [
-            ['nis' => '2026001', 'nama' => 'Ahmad Fauzan', 'kelas' => 'XI PPLG 1', 'jurusan' => 'PPLG', 'jenis_kelamin' => 'Perempuan'],
-            ['nis' => '2026002', 'nama' => 'Rizky Pratama', 'kelas' => 'XI PPLG 2', 'jurusan' => 'PPLG', 'jenis_kelamin' => 'Laki-laki'],
-            ['nis' => '2026003', 'nama' => 'Dinda Putri', 'kelas' => 'XI PPLG 1', 'jurusan' => 'PPLG', 'jenis_kelamin' => 'Perempuan'],
+            ['nama' => 'Ahmad Fauzan', 'kelas' => 'XI PPLG 1', 'jurusan' => 'PPLG', 'jenis_kelamin' => 'Perempuan'],
+            ['nama' => 'Rizky Pratama', 'kelas' => 'XI PPLG 2', 'jurusan' => 'PPLG', 'jenis_kelamin' => 'Laki-laki'],
+            ['nama' => 'Dinda Putri', 'kelas' => 'XI PPLG 1', 'jurusan' => 'PPLG', 'jenis_kelamin' => 'Perempuan'],
         ];
 
         foreach ($students as $attributes) {
             Siswa::updateOrCreate(
-                ['nis' => $attributes['nis']],
+                [
+                    'nama' => $attributes['nama'],
+                    'kelas' => $attributes['kelas'],
+                ],
                 $attributes,
             );
         }
@@ -54,7 +57,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        $student = Siswa::where('nis', '2026001')->firstOrFail();
+        $student = Siswa::where('nama', 'Ahmad Fauzan')->firstOrFail();
         $medicine = Obat::where('nama_obat', 'Paracetamol')->firstOrFail();
 
         Kunjungan::updateOrCreate(

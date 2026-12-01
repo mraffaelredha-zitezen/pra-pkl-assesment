@@ -7,7 +7,6 @@ use App\Models\Obat;
 use App\Models\Siswa;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class KunjunganTest extends TestCase
@@ -115,7 +114,6 @@ class KunjunganTest extends TestCase
     private function createStudent(): Siswa
     {
         return Siswa::create([
-            'nis' => substr(str_replace('-', '', (string) Str::uuid()), 0, 20),
             'nama' => 'Siswa Uji',
             'kelas' => 'X',
             'jurusan' => 'IPA',

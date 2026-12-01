@@ -45,7 +45,6 @@
         <thead>
             <tr>
                 <th>Tanggal</th>
-                <th>NIS</th>
                 <th>Nama Siswa</th>
                 <th>Kelas</th>
                 <th>Keluhan</th>
@@ -58,7 +57,6 @@
             @forelse($visits as $visit)
                 <tr>
                     <td>{{ $visit->visited_at?->format('d/m/Y H:i') ?? '-' }}</td>
-                    <td>{{ $visit->student?->nis ?? '-' }}</td>
                     <td>{{ $visit->student?->name ?? '-' }}</td>
                     <td>{{ $visit->student?->class ?? '-' }}</td>
                     <td>{{ $visit->complaint }}</td>

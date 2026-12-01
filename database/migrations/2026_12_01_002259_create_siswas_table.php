@@ -12,8 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('siswas', function (Blueprint $table) {
-             $table->id();
-            $table->string('nis', 20)->unique();
+            $table->id();
             $table->string('nama', 100);
             $table->string('kelas', 50);
             $table->string('jurusan', 50);

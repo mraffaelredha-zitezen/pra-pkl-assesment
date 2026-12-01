@@ -26,8 +26,7 @@ class KunjunganController extends Controller
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
                     $query->whereHas('student', fn ($student) => $student
-                        ->where('nama', 'like', "%{$search}%")
-                        ->orWhere('nis', 'like', "%{$search}%"))
+                        ->where('nama', 'like', "%{$search}%"))
                         ->orWhere('keluhan', 'like', "%{$search}%");
                 });
             })
